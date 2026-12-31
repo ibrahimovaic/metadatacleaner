@@ -4,4 +4,7 @@
     <string name="clean_metadata">Bersihkan Metadata &amp; Simpan Salinan</string>
     <string name="preview">Pratinjau foto</string>
     <string name="status_idle">Pilih foto untuk melihat metadata.</string>
+    <string name="label_original">Label: Foto asli (kamera / bukan AI)</string>
+    <string name="label_edited_ai">Label: Diedit dengan AI (bukan dibuat AI)</string>
+    <string name="label_generated_ai">Label: Dibuat dengan AI (generated)</string>
 </resources>
