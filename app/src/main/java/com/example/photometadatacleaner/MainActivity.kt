@@ -337,7 +337,8 @@ class MainActivity : AppCompatActivity() {
                     val arr = JSONArray()
                     val sb = StringBuilder("Perbandingan terhadap ${masters.size} master:\n")
                     for (r in results.take(5)) {
-                        sb.append("${r.master.name}: ${\"%.1f\".format(r.similarity * 100)}% — ${r.verdict}\n")
+                        val pct = "%.1f".format(r.similarity * 100)
+                        sb.append("${r.master.name}: $pct% — ${r.verdict}\n")
                         arr.put(JSONObject().apply {
                             put("master", r.master.name)
                             put("similarity", r.similarity)
