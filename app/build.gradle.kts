@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.photometadatacleaner"
-    compileSdk = 34
+    compileSdk = 36 // c2pa-release.aar 0.1.2 requires compileSdk 36
 
     defaultConfig {
         applicationId = "com.example.photometadatacleaner"
