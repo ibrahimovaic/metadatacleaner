@@ -1,31 +1,31 @@
 # Photo Metadata Cleaner (Android)
 
-Aplikasi Android sederhana untuk **privasi** dan **kejujuran asal-usul gambar**: memilih foto (termasuk foto kamera Samsung), menampilkan metadata EXIF + penanda C2PA, lalu menyimpan **salinan baru** yang dibersihkan metadata sensitif dengan **label transparan** pilihan pengguna.
+Aplikasi Android untuk **pembuktian karya asli** dan **privasi metadata**, mendukung **foto maupun video**.
 
-## Fitur
-- Baca metadata EXIF: merk/model perangkat, tanggal, software, GPS, lensa, ID unik.
-- Deteksi dasar penanda **C2PA / Content Credentials** (marker check, bukan verifikasi kriptografis penuh).
-- Pilih label transparan untuk salinan hasil:
-  - `Foto asli (kamera / bukan AI)`
-  - `Diedit dengan AI (bukan dibuat AI)`
-  - `Dibuat dengan AI (generated)`
-- Simpan salinan JPEG baru tanpa EXIF/GPS/perangkat; label yang dipilih ditulis sebagai `ImageDescription`/`UserComment` + file sidecar JSON berisi SHA-256 berkas asli dan hasil.
-- Foto asli **tidak diubah**.
+## Dua mode
 
-## Cara kerja
-- Piksel gambar dibaca lalu disimpan ulang (re-encode) agar metadata bawaan tidak ikut tersalin.
-- Orientasi diperbaiki sebelum disimpan agar tidak miring.
+### 1. Paket Bukti Asli (default) — untuk foto/video yang akan dimonetisasi
+- Menerima **foto atau video** dari galeri/kamera (termasuk Samsung).
+- Membuat **salinan byte-for-byte** tanpa re-encode: EXIF, kontainer video, dan manifest **C2PA / Content Credentials** tetap utuh sehingga tanda tangan asli tidak rusak.
+- Membuat laporan `.origin.json` berisi:
+  - `label`: **"Hasil kamera asli (bukan AI / bukan generate)"**
+  - jenis media, nama & ukuran berkas asli
+  - SHA-256 berkas asli + SHA-256 salinan + `byte_identical`
+  - waktu, hasil penanda C2PA (deteksi dasar), ringkasan EXIF
+- Salinan disimpan di `Pictures/PhotoMetadataCleaner` (foto) atau `Movies/PhotoMetadataCleaner` (video); laporan di `Documents/PhotoMetadataCleaner`.
+- Gunakan paket ini untuk **banding label AI / Account Status** di platform: master kamera yang utuh + hash + timestamp + C2PA adalah bukti keaslian.
+
+### 2. Bersihkan Metadata (privasi) — untuk berbagi tanpa jejak perangkat
+- Khusus foto: membaca piksel lalu menyimpan ulang JPEG baru tanpa EXIF/GPS/merk perangkat/waktu/software.
+- Menulis **hanya label transparan** yang dipilih pengguna (`Foto asli kamera`, `Diedit dengan AI (bukan dibuat AI)`, atau `Dibuat dengan AI`) ke `ImageDescription`/`UserComment` + sidecar JSON berisi SHA-256 asli.
+- Foto asli tidak diubah.
 
 ## Batasan penting
-- Deteksi C2PA di aplikasi ini adalah **pemeriksaan penanda dasar**. Untuk validasi tanda tangan kriptografis, gunakan alat resmi Content Credentials / `c2pa-rs`.
-- Aplikasi ini **tidak** dirancang untuk mengelabui atau menurunkan skor detektor gambar AI. Tujuannya adalah privasi metadata dan pelabelan yang akurat.
-- Detektor modern dapat memakai C2PA, watermark tak terlihat, dan analisis piksel; menghapus EXIF saja tidak mengubah sinyal tersebut.
+- Deteksi C2PA di aplikasi ini adalah **pemeriksaan penanda dasar** (8 MB awal), **bukan verifikasi kriptografis penuh**. Untuk validasi resmi gunakan alat Content Credentials / `c2pa-rs`.
+- Aplikasi ini **tidak** dirancang untuk mengelabui atau menurunkan skor detektor AI. Tujuannya membuktikan keaslian kamera dan pelabelan yang jujur.
+- Detektor modern dapat memakai C2PA, watermark tak terlihat, dan analisis piksel. Fitur edit generatif (mis. Samsung Photo Assist / Generative Edit / Object Eraser, AI upscale/denoise/background removal) dapat memicu label AI pada karya yang sebenarnya asli — hindari fitur tersebut pada master konten monetisasi.
 
 ## Build APK
-GitHub Actions pada repo ini otomatis membangun APK dan mempublikasikannya ke **Releases** setiap ada push ke `main`.
+GitHub Actions otomatis membangun APK dan mempublikasikannya ke **Releases** pada setiap push ke `main`.
 
-Manual:
-1. Buka folder proyek di **Android Studio**.
-2. Tunggu Gradle sync (butuh Android SDK).
-3. `Build > Build Bundle(s) / APK(s) > Build APK(s)`.
-4. APK debug di `app/build/outputs/apk/debug/`.
+Manual: buka proyek di Android Studio → Gradle sync → `Build > Build Bundle(s) / APK(s) > Build APK(s)`.

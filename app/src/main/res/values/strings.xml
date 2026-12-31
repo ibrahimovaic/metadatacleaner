@@ -1,9 +1,12 @@
 <resources>
     <string name="app_name">Photo Metadata Cleaner</string>
-    <string name="pick_photo">Pilih Foto (Galeri / Foto Samsung)</string>
-    <string name="clean_metadata">Bersihkan Metadata &amp; Simpan Salinan</string>
+    <string name="pick_media">Pilih Foto / Video</string>
     <string name="preview">Pratinjau foto</string>
-    <string name="status_idle">Pilih foto untuk melihat metadata.</string>
+    <string name="status_idle">Pilih foto atau video untuk melihat metadata.</string>
+    <string name="mode_evidence">Mode: Paket Bukti Asli (EXIF/C2PA utuh)</string>
+    <string name="mode_clean">Mode: Bersihkan Metadata (privasi)</string>
+    <string name="action_evidence">Simpan Salinan Utuh + Laporan Bukti Asli</string>
+    <string name="action_clean">Bersihkan Metadata &amp; Simpan Salinan</string>
     <string name="label_original">Label: Foto asli (kamera / bukan AI)</string>
     <string name="label_edited_ai">Label: Diedit dengan AI (bukan dibuat AI)</string>
     <string name="label_generated_ai">Label: Dibuat dengan AI (generated)</string>
