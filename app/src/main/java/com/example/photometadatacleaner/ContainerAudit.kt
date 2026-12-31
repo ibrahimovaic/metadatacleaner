@@ -138,10 +138,10 @@ object ContainerAudit {
         raf.seek(saved)
         val s = String(head, Charsets.ISO_8859_1)
         return when {
-            s.startsWith("Exif\0\0") -> "APP1_EXIF"
+            s.startsWith("Exif\u0000\u0000") -> "APP1_EXIF"
             s.startsWith("http://ns.adobe.com/xap/1.0/") -> "APP1_XMP"
-            s.startsWith("Photoshop 3.0\0") -> "APP13_IPTC"
-            s.startsWith("ICC_PROFILE\0") -> "APP2_ICC"
+            s.startsWith("Photoshop 3.0\u0000") -> "APP13_IPTC"
+            s.startsWith("ICC_PROFILE\u0000") -> "APP2_ICC"
             s.contains("c2pa") || s.contains("jumb") || s.startsWith("JP") -> "APP11_JUMBF_C2PA"
             s.contains("Content Credentials") -> "APP_C2PA"
             s.startsWith("http://ns.adobe.com/xmp/extension/") -> "APP1_XMP_EXT"
@@ -212,7 +212,7 @@ object ContainerAudit {
             if (interesting) {
                 val dataStart = pos + headerLen
                 val digest = sha256Range(raf, dataStart, minOf(size - headerLen, 262144L))
-                val label = if (type == "uuid") "BMFF_uuid ($uuidHint(raf, dataStart, size - headerLen))" else "BMFF_$type"
+                val label = if (type == "uuid") "BMFF_uuid (${uuidHint(raf, dataStart, size - headerLen)})" else "BMFF_$type"
                 out.add(MetadataBlock(label, pos, size, digest))
             }
             if (type == "moov" || type == "udta" || type == "meta" || (type == "trak" && depth < 2)) {
