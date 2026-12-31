@@ -274,7 +274,7 @@ class MainActivity : AppCompatActivity() {
                 progressBar.progress = percent
                 progressPercent.text = "$percent%"
                 statusText.text = message
-                stepLog.append("• ").append(message).append('\n')
+                stepLog.append("• $message\n")
             }
         }
 
@@ -460,9 +460,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun copyFileToUri(src: File, destUri: Uri): Boolean = try {
-        contentResolver.openOutputStream(destUri)?.use { out ->
-            src.inputStream().use { it.copyTo(out) }
-        } ?: false
+        val out = contentResolver.openOutputStream(destUri) ?: return false
+        out.use { os -> src.inputStream().use { it.copyTo(os) } }
+        true
     } catch (_: Exception) {
         false
     }
