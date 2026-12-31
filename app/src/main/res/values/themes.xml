@@ -1,4 +1,29 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.PhotoMetadataCleaner" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#CCFBF1</item>
+        <item name="colorOnPrimaryContainer">#0B4F4A</item>
+        <item name="colorSecondary">@color/brand_accent</item>
+        <item name="colorOnSecondary">#271700</item>
+        <item name="colorSecondaryContainer">#FEF3C7</item>
+        <item name="colorOnSecondaryContainer">#4A2E00</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorSurfaceVariant">@color/surface_soft</item>
+        <item name="android:colorBackground">@color/surface_soft</item>
+        <item name="android:statusBarColor">@color/brand_primary_dark</item>
+        <item name="android:navigationBarColor">@color/surface_soft</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.PhotoMetadataCleaner.Rounded</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.PhotoMetadataCleaner.Rounded</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.PhotoMetadataCleaner.Large</item>
+    </style>
+
+    <style name="ShapeAppearance.PhotoMetadataCleaner.Rounded" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="ShapeAppearance.PhotoMetadataCleaner.Large" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">22dp</item>
     </style>
 </resources>

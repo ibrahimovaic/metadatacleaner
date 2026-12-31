@@ -1,18 +1,46 @@
 <resources>
     <string name="app_name">Photo Metadata Cleaner</string>
+    <string name="app_tagline">Bukti Asli &amp; Privasi Metadata</string>
+    <string name="app_badges">C2PA • EXIF • Sidik Jari • Audit</string>
     <string name="pick_media">Pilih Foto / Video</string>
     <string name="preview">Pratinjau foto</string>
-    <string name="status_idle">Pilih foto atau video untuk melihat metadata.</string>
-    <string name="mode_evidence">Mode: Paket Bukti Asli (EXIF/C2PA utuh)</string>
-    <string name="mode_clean">Mode: Bersihkan Metadata (privasi)</string>
-    <string name="action_evidence">Simpan Salinan Utuh + Laporan Bukti Asli Lengkap</string>
-    <string name="action_clean">Bersihkan Metadata &amp; Simpan Salinan</string>
-    <string name="label_original">Label: Foto asli (kamera / bukan AI)</string>
-    <string name="label_edited_ai">Label: Diedit dengan AI (bukan dibuat AI)</string>
-    <string name="label_generated_ai">Label: Dibuat dengan AI (generated)</string>
-    <string name="verify_c2pa">Verifikasi C2PA Penuh (c2pa-rs)</string>
-    <string name="audit_container">Audit Byte-Level Metadata / C2PA</string>
-    <string name="register_master">Daftarkan sebagai Master Kamera</string>
-    <string name="match_master">Cocokkan Berkas vs Master Tersimpan</string>
-    <string name="scan_ai_trace">Periksa Jejak Edit AI di Metadata</string>
+    <string name="status_idle">Pilih foto atau video, centang fitur yang diinginkan, lalu jalankan proses.</string>
+
+    <string name="section_features">Pilih Fitur yang Dijalankan</string>
+    <string name="select_all">Pilih semua</string>
+    <string name="clear_all">Batalkan semua</string>
+
+    <string name="feat_evidence">Paket Bukti Asli (salinan byte-identik)</string>
+    <string name="feat_evidence_desc">EXIF, kontainer &amp; C2PA dipertahankan utuh</string>
+    <string name="feat_c2pa">Verifikasi C2PA Penuh (c2pa-rs)</string>
+    <string name="feat_c2pa_desc">Tanda tangan, content binding &amp; trust chain</string>
+    <string name="feat_audit">Audit Byte-Level Kontainer</string>
+    <string name="feat_audit_desc">Daftar blok EXIF/JUMBF/MP4 + SHA-256</string>
+    <string name="feat_master">Daftarkan Master Kamera</string>
+    <string name="feat_master_desc">Simpan sidik jari visual asli ke perangkat</string>
+    <string name="feat_match">Cocokkan vs Master Tersimpan</string>
+    <string name="feat_match_desc">Bandingkan pHash/dHash &amp; histogram</string>
+    <string name="feat_trace">Periksa Jejak Edit AI di Metadata</string>
+    <string name="feat_trace_desc">Kata kunci Photo Assist / Generative Edit / AI</string>
+    <string name="feat_clean">Bersihkan Metadata (privasi)</string>
+    <string name="feat_clean_desc">Hapus EXIF/GPS, tulis label transparan pilihan</string>
+
+    <string name="label_section">Label transparan (hanya untuk Bersihkan Metadata)</string>
+    <string name="label_none">Tanpa label</string>
+    <string name="label_original">Foto asli (kamera / bukan AI)</string>
+    <string name="label_edited_ai">Diedit dengan AI (bukan dibuat AI)</string>
+    <string name="label_generated_ai">Dibuat dengan AI (generated)</string>
+
+    <string name="action_run">Jalankan Proses Terpilih</string>
+    <string name="progress_section">Proses Berjalan</string>
+    <string name="download_section">Hasil Siap Diunduh</string>
+    <string name="download_photo">Unduh Foto / Salinan Hasil</string>
+    <string name="download_clean_photo">Unduh Foto Bersih</string>
+    <string name="download_evidence_copy">Unduh Salinan Bukti Asli</string>
+    <string name="download_report">Unduh Laporan (.json)</string>
+    <string name="download_note">Hasil belum disimpan ke galeri. Tekan tombol unduh untuk memilih lokasi penyimpanan sendiri.</string>
+
+    <string name="result_c2pa">Hasil Verifikasi C2PA</string>
+    <string name="result_analysis">Audit / Pencocokan / Jejak Edit AI</string>
+    <string name="result_metadata">Metadata &amp; Laporan Lengkap</string>
 </resources>
