@@ -288,6 +288,7 @@ class MainActivity : AppCompatActivity() {
                 put("claim_generator", c2pa.claimGenerator)
                 put("actions", JSONArray(c2pa.actions))
                 put("summary", c2pa.summary)
+                if (c2pa.rawJson.isNotBlank()) put("validation_json", c2pa.rawJson)
             }
             val report = JSONObject().apply {
                 put("label", "Hasil kamera asli (bukan AI / bukan generate)")

@@ -39,8 +39,9 @@ object C2paVerifier {
         } catch (e: Throwable) {
             val msg = e.message ?: e.javaClass.simpleName
             if (msg.contains("No C2PA", true) ||
-                msg.contains("manifest", true) && msg.contains("not found", true) ||
-                msg.contains("not contain", true)
+                msg.contains("not contain", true) ||
+                (msg.contains("manifest", true) && (msg.contains("not found", true) || msg.contains("missing", true))) ||
+                (msg.contains("jumb", true) && msg.contains("not found", true))
             ) {
                 C2paResult(
                     "No Manifest",

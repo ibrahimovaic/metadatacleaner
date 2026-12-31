@@ -13,6 +13,9 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+        // Android phones: arm64 + legacy 32-bit ARM. Excludes x86 emulator ABIs
+        // to avoid shipping ~50 MB of unused native C2PA libraries.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     buildTypes {

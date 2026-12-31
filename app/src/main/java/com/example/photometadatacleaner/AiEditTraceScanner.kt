@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.exifinterface.media.ExifInterface
 import java.io.File
 import java.io.FileOutputStream
+import java.io.RandomAccessFile
 import java.util.Locale
 
 data class AiTraceResult(
@@ -74,6 +75,16 @@ object AiEditTraceScanner {
                     total += n
                 }
                 out.close()
+            }
+            // MP4/MOV sering menaruh 'moov' (metadata) di akhir berkas.
+            if (tmp.length() > 512 * 1024) {
+                RandomAccessFile(tmp, "r").use { raf ->
+                    val len = minOf(512 * 1024L, raf.length()).toInt()
+                    val buf = ByteArray(len)
+                    raf.seek(raf.length() - len)
+                    raf.readFully(buf)
+                    text.append(String(buf, Charsets.ISO_8859_1))
+                }
             }
         } finally {
             tmp.delete()
