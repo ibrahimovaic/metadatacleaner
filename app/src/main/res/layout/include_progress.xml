@@ -42,7 +42,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            app:indeterminate="false"
+            android:indeterminate="false"
             app:indicatorColor="@color/brand_primary"
             app:trackColor="#D7E8E6"
             app:trackCornerRadius="6dp"
