@@ -33,6 +33,12 @@ jobs:
           yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Download official c2pa-android AAR (c2pa-rs 0.1.2)
+        run: |
+          mkdir -p app/libs
+          curl -fsSL "https://github.com/contentauth/c2pa-android/releases/download/0.1.2/c2pa-release.aar" -o app/libs/c2pa-release.aar
+          echo "9474a58da90aed668ff4ddc5f710832a42b23924d414c2d78003767be3f01d47  app/libs/c2pa-release.aar" | sha256sum -c -
+
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 

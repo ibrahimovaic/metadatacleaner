@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.photometadatacleaner"
-        minSdk = 26
+        minSdk = 28 // c2pa-android (c2pa-rs) requires API 28+
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -39,4 +39,8 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.activity:activity-ktx:1.9.2")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
+    // Official Content Authenticity Initiative Android bindings (wraps c2pa-rs).
+    // CI downloads the pinned AAR into app/libs/c2pa-release.aar before building.
+    // For local builds see README.md ("Menyiapkan library C2PA").
+    implementation(files("libs/c2pa-release.aar"))
 }

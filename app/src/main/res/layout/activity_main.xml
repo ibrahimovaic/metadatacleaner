@@ -12,7 +12,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Dua mode: (1) Paket Bukti Asli untuk foto/video kamera asli (EXIF &amp; C2PA dipertahankan utuh), (2) Bersihkan Metadata untuk privasi saat berbagi."
+            android:text="Pembuktian karya asli (foto/video) + privasi metadata. Pilih berkas, lalu pakai tombol verifikasi di bawah."
             android:textSize="14sp" />
 
         <Button
@@ -25,7 +25,7 @@
         <ImageView
             android:id="@+id/imagePreview"
             android:layout_width="match_parent"
-            android:layout_height="220dp"
+            android:layout_height="200dp"
             android:layout_marginTop="12dp"
             android:adjustViewBounds="true"
             android:background="#EEEEEE"
@@ -44,7 +44,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Pilih mode:"
+            android:text="Mode utama:"
             android:textStyle="bold" />
 
         <Button
@@ -61,10 +61,18 @@
             android:layout_marginTop="4dp"
             android:text="@string/mode_clean" />
 
+        <Button
+            android:id="@+id/btnClean"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:enabled="false"
+            android:text="@string/action_evidence" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="12dp"
             android:text="Label transparan (mode Bersihkan Metadata):"
             android:textStyle="bold" />
 
@@ -89,13 +97,47 @@
             android:layout_marginTop="4dp"
             android:text="@string/label_generated_ai" />
 
-        <Button
-            android:id="@+id/btnClean"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:enabled="false"
-            android:text="@string/action_evidence" />
+            android:layout_marginTop="12dp"
+            android:text="Verifikasi &amp; pembuktian:"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnVerifyC2pa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/verify_c2pa" />
+
+        <Button
+            android:id="@+id/btnAudit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/audit_container" />
+
+        <Button
+            android:id="@+id/btnRegisterMaster"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/register_master" />
+
+        <Button
+            android:id="@+id/btnMatch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/match_master" />
+
+        <Button
+            android:id="@+id/btnScanAi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/scan_ai_trace" />
 
         <TextView
             android:id="@+id/statusText"
@@ -106,17 +148,46 @@
             android:textStyle="bold" />
 
         <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Hasil verifikasi C2PA:"
+            android:textStyle="bold" />
+
+        <TextView
             android:id="@+id/c2paText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="4dp"
             android:textIsSelectable="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Hasil audit / pencocokan / jejak edit AI:"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/analysisText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textIsSelectable="true"
+            android:typeface="monospace" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Metadata / laporan lengkap:"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/metadataText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="4dp"
             android:textIsSelectable="true"
             android:typeface="monospace" />
     </LinearLayout>

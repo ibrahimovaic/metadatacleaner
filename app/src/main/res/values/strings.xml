@@ -5,9 +5,14 @@
     <string name="status_idle">Pilih foto atau video untuk melihat metadata.</string>
     <string name="mode_evidence">Mode: Paket Bukti Asli (EXIF/C2PA utuh)</string>
     <string name="mode_clean">Mode: Bersihkan Metadata (privasi)</string>
-    <string name="action_evidence">Simpan Salinan Utuh + Laporan Bukti Asli</string>
+    <string name="action_evidence">Simpan Salinan Utuh + Laporan Bukti Asli Lengkap</string>
     <string name="action_clean">Bersihkan Metadata &amp; Simpan Salinan</string>
     <string name="label_original">Label: Foto asli (kamera / bukan AI)</string>
     <string name="label_edited_ai">Label: Diedit dengan AI (bukan dibuat AI)</string>
     <string name="label_generated_ai">Label: Dibuat dengan AI (generated)</string>
+    <string name="verify_c2pa">Verifikasi C2PA Penuh (c2pa-rs)</string>
+    <string name="audit_container">Audit Byte-Level Metadata / C2PA</string>
+    <string name="register_master">Daftarkan sebagai Master Kamera</string>
+    <string name="match_master">Cocokkan Berkas vs Master Tersimpan</string>
+    <string name="scan_ai_trace">Periksa Jejak Edit AI di Metadata</string>
 </resources>
