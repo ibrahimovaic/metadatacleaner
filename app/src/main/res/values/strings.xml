@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Photo Metadata Cleaner</string>
+    <string name="pick_photo">Pilih Foto (Galeri / Foto Samsung)</string>
+    <string name="clean_metadata">Bersihkan Metadata &amp; Simpan Salinan</string>
+    <string name="preview">Pratinjau foto</string>
+    <string name="status_idle">Pilih foto untuk melihat metadata.</string>
+</resources>
