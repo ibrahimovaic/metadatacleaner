@@ -224,6 +224,7 @@ class MainActivity : AppCompatActivity() {
         btnDownloadPhoto.visibility = View.GONE
         btnDownloadReport.visibility = View.GONE
         progressBar.visibility = View.VISIBLE
+        progressBar.isIndeterminate = false
         progressBar.progress = 0
         progressPercent.visibility = View.VISIBLE
         progressPercent.text = "0%"
